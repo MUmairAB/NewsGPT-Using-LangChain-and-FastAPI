@@ -76,6 +76,9 @@ def summarize_article(URL: HttpUrl):
     try:
         summary = summarize_text(article_text)
     except HfHubHTTPError as error:
+        # HuggingFace returns 402 when the account of the token has no credits.
+        if error.response.status_code == 402:
+            raise HTTPException(502, "Your HuggingFace account has no inference credits") from error
         raise HTTPException(502, "The summary model did not return a result") from error
 
     return {"Summary of the news article": summary}

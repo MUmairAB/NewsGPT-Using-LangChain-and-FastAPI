@@ -51,7 +51,7 @@ Before you begin, ensure you have Python 3.9+ installed on your system. You can 
    export HUGGINGFACEHUB_API_TOKEN="your_token"
    ```
 
-   In Windows PowerShell, use `$env:HUGGINGFACEHUB_API_TOKEN="your_token"`. You can create a token in your [HuggingFace settings](https://huggingface.co/settings/tokens).
+   In Windows PowerShell, use `$env:HUGGINGFACEHUB_API_TOKEN="your_token"`. You can create a token in your [HuggingFace settings](https://huggingface.co/settings/tokens). Your HuggingFace account also needs [inference credits](https://huggingface.co/docs/inference-providers/pricing), because free accounts do not include them.
 
 ## 3. Usage <a name="usage"></a>
 **A)** Start the FastAPI web server:
