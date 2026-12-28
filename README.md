@@ -5,7 +5,7 @@
 ![GitHub issues](https://img.shields.io/github/issues/MUmairAB/NewsGPT-Using-LangChain-and-FastAPI?style=flat-square)
 ![GitHub pull requests](https://img.shields.io/github/issues-pr/MUmairAB/NewsGPT-Using-LangChain-and-FastAPI?style=flat-square)
 
-This repository contains an implementation of NewsGPT, a news summarization model, using **LangChain** and **FastAPI**. This model is production-ready and can seamlessly function as a standalone application or be seamlessly integrated into other applications. Through this project, you have the capability to produce concise summaries of news articles, providing you with the primary highlights of each article.
+This repository contains NewsGPT, a prototype API that summarizes news articles, built with **LangChain** and **FastAPI**. Send the URL of a news article and the API returns a short summary.
 
 ## Table of Contents
 
@@ -19,7 +19,14 @@ This repository contains an implementation of NewsGPT, a news summarization mode
 
 ## 1. Introduction <a name="introduction"></a>
 
-NewsGPT is a powerful language model that can generate coherent and contextually relevant summaries of news articles. This project leverages LangChain, a state-of-the-art language model, and FastAPI, a modern web framework, to create an API for generating news articles on-the-fly. It employs [BART Large CNN](https://huggingface.co/facebook/bart-large-cnn) model as LLM. Additionally, it extends support for seamless integration with **OpenAI's ChatGPT**.
+NewsGPT uses LangChain to load the text of a news article and [BART Large CNN](https://huggingface.co/facebook/bart-large-cnn) to summarize it. BART runs on the HuggingFace Inference API, so no local GPU is necessary. FastAPI provides the web API.
+
+BART reads only about 1,024 tokens. If an article is longer, the end of the article is not included in the summary.
+
+The repository contains two versions:
+
+- **newsgpt_app.py**: the app to run on your computer.
+- **NewsGPT Code.ipynb**: the original Google Colab notebook from 2023. It needs a LangChain version from that time and also shows how to use OpenAI's ChatGPT as the LLM.
 
 ## 2. Installation <a name="installation"></a>
 
@@ -38,58 +45,19 @@ Before you begin, ensure you have Python 3.9+ installed on your system. You can 
    pip install -r requirements.txt
    ```
 
-#### 2.3 Replace your own HuggingFace **Access Key** in **secret_key.py** file.
+#### 2.3 Set your HuggingFace access token as an environment variable:
+
+   ```bash
+   export HUGGINGFACEHUB_API_TOKEN="your_token"
+   ```
+
+   In Windows PowerShell, use `$env:HUGGINGFACEHUB_API_TOKEN="your_token"`. You can create a token in your [HuggingFace settings](https://huggingface.co/settings/tokens). Your HuggingFace account also needs [inference credits](https://huggingface.co/docs/inference-providers/pricing), because free accounts do not include them.
 
 ## 3. Usage <a name="usage"></a>
-To use NewsGPT, follow these steps:
-
-#### 3.1 Step 1:
-
-If you are running the code in Google Colab, then proceed to the next step. But if you are running the code on your local computer, then make the following changes in **NewsGPT Code** file.
-
-   **A)** Remove the following code from the file.
-   ```
-   #The following code is necessary to run the FastAPI app in Colab
-   # But if you are running it locally, then you can un-comment the following
-   app.add_middleware(
-       CORSMiddleware,
-       allow_origins=['*'],
-       allow_credentials=True,
-       allow_methods=['*'],
-       allow_headers=['*'],
-   )
-   ```
-
-   **B)** Replace the following code:
-
-   ```
-   #Run the FastAPI app on local server
-   import nest_asyncio
-   from pyngrok import ngrok
-   import uvicorn
-
-   ngrok_tunnel = ngrok.connect(8000)
-   print('Public URL:', ngrok_tunnel.public_url)
-   nest_asyncio.apply()
-   uvicorn.run(app, port=8000)
-   ```
-
-   with
-
-   ```
-   import uvicorn
-   uviconr.run(app="NewsGPT Code:app",
-               host="127.0.0.1",
-               port=8000,
-               reload=True)
-   ```
-
-#### 3.2 Step 2
-
 **A)** Start the FastAPI web server:
 
-   ```
-   python 'NewsGPT Code.py'
+   ```bash
+   uvicorn newsgpt_app:app --reload
    ```
 
 **B)** Open your web browser and navigate to http://localhost:8000/docs to access the Swagger documentation and try out the API endpoints.
@@ -99,11 +67,11 @@ If you are running the code in Google Colab, then proceed to the next step. But 
 ## 4. API Endpoints <a name="api-endpoints"></a>
 
 #### 4.1 /summary:
-Generate summarised news articles by providing the article's URL as input prompts. For detailed information on how to use each endpoint, refer to the Swagger documentation available at **http://localhost:8000/docs**.
+Returns the summary of a news article. Give the URL of the article in the `URL` parameter. For detailed information on how to use each endpoint, refer to the Swagger documentation available at **http://localhost:8000/docs**.
 
 ## 5. Screenshots of the Working App <a name="screenshots"></a>
 
-Following are the snaps of the running app.
+Following are the snaps of the original Colab version of the app.
 
 #### 5.1 Using the NewsGPT app in a web browser.
 
