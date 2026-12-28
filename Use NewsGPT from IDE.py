@@ -8,8 +8,8 @@ your own end-point.
 import json
 import requests
 
-#Public URL for the web server
-url = "https://ea78-35-194-207-7.ngrok.io/summary"
+#URL of the local web server
+url = "http://localhost:8000/summary"
 
 #URL of the news article that we want to summarize
 article_url = "https://www.theguardian.com/world/2023/sep/10/chinas-good-for-marriage-womens-trend-ignites-social-media-debate"
